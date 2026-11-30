@@ -1,11 +1,11 @@
-import 'package:chat_app/di.dart';
+import 'package:chat_app/core/di/service_locator.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_riverpod/legacy.dart';
 
 class MessagesProvider extends StateNotifier<Map<String, dynamic>> {
-  final firebaseFirestore = locator<FirebaseFirestore>();
-  final firebaseAuth = locator<FirebaseAuth>();
+  final firebaseFirestore = sl<FirebaseFirestore>();
+  final firebaseAuth = sl<FirebaseAuth>();
   MessagesProvider() : super({});
 
   Stream<QuerySnapshot<Map<String, dynamic>>> getMessage() {
@@ -31,8 +31,8 @@ class MessagesProvider extends StateNotifier<Map<String, dynamic>> {
       'text': enteredMessage,
       'createAt': Timestamp.now(),
       'userid': user?.uid,
-      'username': userData.data()!['username'],
-      'userImage': userData.data()!['image_url'],
+      'username': userData.data()?['username'],
+      'userImage': userData.data()?['image_url'],
     });
   }
 }

@@ -6,7 +6,7 @@ import 'core/di/service_locator.dart';
 import 'features/auth/presentation/blocs/auth_cubit.dart';
 import 'features/chat/presentation/cubit/chat_cubit.dart';
 import 'firebase_options.dart';
-import 'screens/splash_screen.dart';
+import 'splash_screen.dart';
 
 void main() async {
   initServiceLocator();

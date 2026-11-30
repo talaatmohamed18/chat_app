@@ -1,5 +1,4 @@
-import 'package:chat_app/features/auth/presentation/repo/auth_repo.dart';
-
+import '../../presentation/repo/auth_repo.dart';
 import '../datasources/auth_local_datasource.dart';
 import '../datasources/auth_remote_database.dart';
 import '../datasources/auth_remote_datasource.dart';

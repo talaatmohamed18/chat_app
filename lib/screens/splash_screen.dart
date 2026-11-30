@@ -1,10 +1,10 @@
-import 'package:chat_app/features/auth/presentation/pages/login_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../features/auth/presentation/blocs/auth_cubit.dart';
-import 'home_screen.dart';
+import '../features/auth/presentation/pages/login_screen.dart';
+import '../features/home/presentation/pages/home_screen.dart';
 
 class SplashScreen extends StatelessWidget {
   const SplashScreen({super.key});
@@ -13,7 +13,7 @@ class SplashScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocListener<AuthCubit, AuthState>(
       listener: (context, state) {
-        if (state.isLoggedIn) {
+        if (state.isAuthenticated) {
           Future.delayed(const Duration(seconds: 2)).then((_) {
             Navigator.of(context).pushReplacement(
               MaterialPageRoute(builder: (context) => HomeScreen()),

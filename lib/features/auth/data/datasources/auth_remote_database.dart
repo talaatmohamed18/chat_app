@@ -1,9 +1,9 @@
-import 'package:chat_app/core/services/remote_database_service.dart';
-
+import '../../../../core/services/remote_database_service.dart';
 import '../models/user_model.dart';
 
 abstract class AuthRemoteDatabase {
   Future<User> getUser(String id);
+
   Future<void> saveUser(User user);
 }
 

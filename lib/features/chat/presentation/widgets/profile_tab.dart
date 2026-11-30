@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../features/auth/presentation/blocs/auth_cubit.dart';
+import '../../../auth/presentation/blocs/auth_cubit.dart';
 
 class ProfileTab extends StatelessWidget {
   const ProfileTab({super.key});
@@ -56,19 +56,15 @@ class ProfileTab extends StatelessWidget {
                   // TODO: Implement privacy settings
                 },
               ),
+              ListTile(
+                leading: const Icon(Icons.logout),
+                title: const Text('Logout'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: context.read<AuthCubit>().logout,
+              ),
               const Divider(),
               const Spacer(),
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.deepPurpleAccent,
-                    foregroundColor: Colors.white,
-                  ),
-                  onPressed: context.read<AuthCubit>().logout,
-                  child: const Text('Logout'),
-                ),
-              ),
+
               const SizedBox(height: 20),
             ],
           ),

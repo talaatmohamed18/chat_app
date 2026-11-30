@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../screens/home_screen.dart';
+import '../../../home/presentation/pages/home_screen.dart';
 import '../blocs/auth_cubit.dart';
 
 class SignupScreen extends StatefulWidget {
@@ -49,7 +49,7 @@ class _SignupScreenState extends State<SignupScreen> {
       ),
       body: BlocListener<AuthCubit, AuthState>(
         listener: (context, state) {
-          if (state.isLoggedIn) {
+          if (state.isAuthenticated) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(content: Text("Welcome ${state.user!.fullname}")),
             );
@@ -60,31 +60,31 @@ class _SignupScreenState extends State<SignupScreen> {
             ).showSnackBar(SnackBar(content: Text(state.message ?? "Error")));
           }
         },
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              SizedBox(height: 120),
-              Text(
-                "Sign up with Email",
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-              ),
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 40,
-                  vertical: 14,
+        child: Form(
+          key: _formKey,
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                SizedBox(height: 120),
+                Text(
+                  "Sign up with Email",
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                 ),
-                child: Text(
-                  "Get chatting with friends and family today by signing up for our chat app!",
-                  style: TextStyle(fontSize: 14),
-                  textAlign: TextAlign.center,
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 40,
+                    vertical: 14,
+                  ),
+                  child: Text(
+                    "Get chatting with friends and family today by signing up for our chat app!",
+                    style: TextStyle(fontSize: 14),
+                    textAlign: TextAlign.center,
+                  ),
                 ),
-              ),
-              SizedBox(height: 26),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 26, vertical: 20),
-                child: Form(
-                  key: _formKey,
+                SizedBox(height: 26),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 26, vertical: 20),
                   child: Column(
                     children: [
                       _buildUsernameField(),
@@ -99,8 +99,8 @@ class _SignupScreenState extends State<SignupScreen> {
                     ],
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -223,21 +223,6 @@ class _SignupScreenState extends State<SignupScreen> {
 //   }
 
 //   try {
-//     setState(() {
-//       _isUpLoading = true;
-//     });
-//     if (_isLogin) {
-//       await firebaseAuth.signInWithEmailAndPassword(
-//         email: _enteredEmail,
-//         password: _enteredPassword,
-//       );
-//     } else {
-//       final UserCredential userCredential = await firebaseAuth
-//           .createUserWithEmailAndPassword(
-//             email: _enteredEmail,
-//             password: _enteredPassword,
-//           );
-
 //       final Reference storageRef = firebaseStorage
 //           .ref()
 //           .child('user_image')
@@ -245,27 +230,11 @@ class _SignupScreenState extends State<SignupScreen> {
 //       await storageRef.putFile(_selectedImage!);
 //       final imageUrl = await storageRef.getDownloadURL();
 //       log(imageUrl);
-
-//       await firebaseFirestore
-//           .collection('users')
-//           .doc(userCredential.user!.uid)
-//           .set({
-//             'username': _enteredUserName,
-//             'email': _enteredEmail,
-//             'image_url': imageUrl,
-//           });
-//     }
 //   } on FirebaseAuthException catch (e) {
 //     ScaffoldMessenger.of(context).clearSnackBars();
 //     ScaffoldMessenger.of(context).showSnackBar(
 //       SnackBar(content: Text(e.message ?? 'Authentication failed')),
 //     );
 //   }
-//   setState(() {
-//     _isUpLoading = false;
-//   });
-
 //   _formKey.currentState!.save();
-//   log(_enteredEmail);
-//   log(_enteredPassword);
 // }

@@ -1,21 +1,22 @@
 import 'package:bloc/bloc.dart';
-import 'package:chat_app/features/auth/data/models/user_model.dart';
-import 'package:chat_app/features/auth/presentation/repo/auth_repo.dart';
 import 'package:flutter/foundation.dart';
+
+import '../../data/models/user_model.dart';
+import '../repo/auth_repo.dart';
 
 part 'auth_state.dart';
 
 class AuthCubit extends Cubit<AuthState> {
-  AuthCubit(this._authRepository) : super(const AuthState());
-
   final AuthRepo _authRepository;
+
+  AuthCubit(this._authRepository) : super(const AuthState());
 
   Future<void> init() async {
     final user = await _authRepository.getUser();
     if (user != null) {
-      emit(state.copyWith(status: AuthStatus.loggedIn, user: () => user));
+      emit(state.copyWith(status: AuthStatus.authenticated, user: () => user));
     } else {
-      emit(state.copyWith(status: AuthStatus.loggedOut));
+      emit(state.copyWith(status: AuthStatus.unauthenticated));
     }
   }
 
@@ -25,9 +26,9 @@ class AuthCubit extends Cubit<AuthState> {
     try {
       final user = await _authRepository.login(email, password);
 
-      emit(state.copyWith(status: AuthStatus.loggedIn, user: () => user));
-    } catch (e) {
-      emit(state.copyWith(status: AuthStatus.error, message: e.toString()));
+      emit(state.copyWith(status: AuthStatus.authenticated, user: () => user));
+    } catch (error) {
+      emit(state.copyWith(status: AuthStatus.error, message: error.toString()));
     }
   }
 
@@ -41,9 +42,9 @@ class AuthCubit extends Cubit<AuthState> {
     try {
       final user = await _authRepository.signup(fullname, email, password);
 
-      emit(state.copyWith(status: AuthStatus.loggedIn, user: () => user));
-    } catch (e) {
-      emit(state.copyWith(status: AuthStatus.error, message: e.toString()));
+      emit(state.copyWith(status: AuthStatus.authenticated, user: () => user));
+    } catch (error) {
+      emit(state.copyWith(status: AuthStatus.error, message: error.toString()));
     }
   }
 
@@ -51,9 +52,9 @@ class AuthCubit extends Cubit<AuthState> {
     try {
       await _authRepository.logout();
 
-      emit(state.copyWith(status: AuthStatus.loggedOut));
-    } catch (e) {
-      emit(state.copyWith(status: AuthStatus.error, message: e.toString()));
+      emit(state.copyWith(status: AuthStatus.unauthenticated));
+    } catch (error) {
+      emit(state.copyWith(status: AuthStatus.error, message: error.toString()));
     }
   }
 }

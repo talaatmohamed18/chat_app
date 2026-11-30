@@ -1,9 +1,11 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../blocs/auth_cubit.dart';
-import '../../../../screens/home_screen.dart';
+import '../../../home/presentation/pages/home_screen.dart';
 import 'signup_screen.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -44,7 +46,7 @@ class _LoginScreenState extends State<LoginScreen> {
       ),
       body: BlocListener<AuthCubit, AuthState>(
         listener: (context, state) {
-          if (state.isLoggedIn) {
+          if (state.isAuthenticated) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(content: Text("Welcome ${state.user!.fullname}")),
             );
@@ -55,89 +57,89 @@ class _LoginScreenState extends State<LoginScreen> {
             ).showSnackBar(SnackBar(content: Text(state.message ?? "Error")));
           }
         },
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              SizedBox(height: 120),
-              Text(
-                "Log in to Chatbox",
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-              ),
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 40,
-                  vertical: 14,
+        child: Form(
+          key: _formKey,
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                SizedBox(height: 140),
+                Text(
+                  "Log in to Chatbox",
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                 ),
-                child: Text(
-                  "Welcome back! Sign in using your social account or email to continue us",
-                  style: TextStyle(fontSize: 14),
-                  textAlign: TextAlign.center,
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 40,
+                    vertical: 14,
+                  ),
+                  child: Text(
+                    "Welcome back! Sign in using your social account or email to continue us",
+                    style: TextStyle(fontSize: 14),
+                    textAlign: TextAlign.center,
+                  ),
                 ),
-              ),
-              Row(
-                spacing: 20,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  GestureDetector(
-                    onTap: () {
-                      print("Facebook");
-                    },
-                    child: Container(
-                      width: 54,
-                      decoration: BoxDecoration(
-                        border: Border.all(width: 1.5),
-                        borderRadius: BorderRadius.circular(30),
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.all(10.0),
-                        child: Image.asset('assets/images/facebook.png'),
-                      ),
-                    ),
-                  ),
-                  GestureDetector(
-                    onTap: () {
-                      print("Google");
-                    },
-                    child: Container(
-                      width: 54,
-                      decoration: BoxDecoration(
-                        border: Border.all(width: 1.5),
-                        borderRadius: BorderRadius.circular(30),
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.all(10.0),
-                        child: Image.asset('assets/images/google.png'),
+                Row(
+                  spacing: 20,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    GestureDetector(
+                      onTap: () {
+                        log("Facebook");
+                      },
+                      child: Container(
+                        width: 54,
+                        decoration: BoxDecoration(
+                          border: Border.all(width: 1.2),
+                          borderRadius: BorderRadius.circular(30),
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.all(10.0),
+                          child: Image.asset('assets/images/facebook.png'),
+                        ),
                       ),
                     ),
-                  ),
-                  GestureDetector(
-                    onTap: () {
-                      print("Apple");
-                    },
-                    child: Container(
-                      width: 54,
-                      decoration: BoxDecoration(
-                        border: Border.all(width: 1.5),
-                        borderRadius: BorderRadius.circular(30),
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.all(10.0),
-                        child: Image.asset('assets/images/apple.png'),
+                    GestureDetector(
+                      onTap: () {
+                        log("Google");
+                      },
+                      child: Container(
+                        width: 54,
+                        decoration: BoxDecoration(
+                          border: Border.all(width: 1.2),
+                          borderRadius: BorderRadius.circular(30),
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.all(10.0),
+                          child: Image.asset('assets/images/google.png'),
+                        ),
                       ),
                     ),
-                  ),
-                ],
-              ),
-              SizedBox(height: 26),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [Text("OR")],
-              ),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 26, vertical: 20),
-                child: Form(
-                  key: _formKey,
+                    GestureDetector(
+                      onTap: () {
+                        log("Apple");
+                      },
+                      child: Container(
+                        width: 54,
+                        decoration: BoxDecoration(
+                          border: Border.all(width: 1.2),
+                          borderRadius: BorderRadius.circular(30),
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.all(10.0),
+                          child: Image.asset('assets/images/apple.png'),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(height: 26),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [Text("OR")],
+                ),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 26, vertical: 20),
                   child: Column(
                     children: [
                       _buildEmailField(),
@@ -145,12 +147,13 @@ class _LoginScreenState extends State<LoginScreen> {
                       _buildPasswordField(),
                       SizedBox(height: 30),
                       _buildLoginButton(),
+                      SizedBox(height: 20),
                       _buildTextButton(),
                     ],
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -206,8 +209,7 @@ class _LoginScreenState extends State<LoginScreen> {
               backgroundColor: Color(0xFF24786D),
             ),
             onPressed: () {
-              final valid = _formKey.currentState!.validate();
-              if (valid) {
+              if (_formKey.currentState!.validate()) {
                 cubit.login(_emailController.text, _passwordController.text);
               }
             },
@@ -222,24 +224,20 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   Widget _buildTextButton() {
-    return BlocBuilder<AuthCubit, AuthState>(
-      builder: (context, state) {
-        return TextButton(
-          onPressed: () {
-            Navigator.of(
-              context,
-            ).push(MaterialPageRoute(builder: (context) => SignupScreen()));
-          },
-          child: Text(
-            'Don\'t Have Account? Sign Up',
-            style: TextStyle(
-              color: Color(0xFF24786D),
-              fontWeight: FontWeight.bold,
-              fontSize: 14,
-            ),
-          ),
-        );
+    return GestureDetector(
+      onTap: () {
+        Navigator.of(
+          context,
+        ).push(MaterialPageRoute(builder: (context) => SignupScreen()));
       },
+      child: Text(
+        'Don\'t Have Account? Sign Up',
+        style: TextStyle(
+          color: Color(0xFF24786D),
+          fontWeight: FontWeight.bold,
+          fontSize: 14,
+        ),
+      ),
     );
   }
 

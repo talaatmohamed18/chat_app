@@ -47,8 +47,9 @@ class User {
       fullname: map['fullname'] ?? '',
       email: map['email'] ?? '',
       isOnline: map['isOnline'] ?? false,
-      lastSeen:
-          map['lastSeen'] != null ? DateTime.parse(map['lastSeen']) : null,
+      lastSeen: map['lastSeen'] != null
+          ? DateTime.parse(map['lastSeen'])
+          : null,
     );
   }
 

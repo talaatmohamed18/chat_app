@@ -4,7 +4,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 abstract class CacheService {
   Future<void> setString(String key, String value);
+
   Future<String?> getString(String key);
+
   Future<void> remove(String key);
 }
 

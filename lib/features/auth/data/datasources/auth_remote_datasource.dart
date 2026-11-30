@@ -1,8 +1,9 @@
-import 'package:chat_app/core/services/remote_auth_service.dart';
-import 'package:chat_app/features/auth/data/models/user_model.dart';
+import '../../../../core/services/remote_auth_service.dart';
+import '../models/user_model.dart';
 
 abstract class AuthRemoteDataSource {
   Future<User> login(String email, String password);
+
   Future<User> signup(String fullname, String email, String password);
 
   Future<void> logout();

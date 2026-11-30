@@ -1,7 +1,8 @@
+import 'package:chat_app/core/di/service_locator.dart';
+
 import '../providers/messages_provider.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../di.dart';
 import 'message_bubble.dart';
 import 'package:flutter/material.dart';
 
@@ -10,7 +11,7 @@ class ChatMessages extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final firebaseAuth = locator<FirebaseAuth>();
+    final firebaseAuth = sl<FirebaseAuth>();
     final authUser = firebaseAuth.currentUser!;
     return StreamBuilder(
       stream: ref.watch(messagesProvider.notifier).getMessage(),

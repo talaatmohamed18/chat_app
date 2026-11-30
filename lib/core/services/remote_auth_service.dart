@@ -4,6 +4,7 @@ import '../../features/auth/data/models/user_model.dart';
 
 abstract class RemoteAuthService {
   Future<User> login(String email, String password);
+
   Future<User> signup(String fullname, String email, String password);
 
   Future<void> logout();

@@ -3,20 +3,34 @@ import 'package:rxdart/rxdart.dart';
 
 abstract class RemoteDatabaseService {
   Future<T> get<T>(String path, T Function(Map<String, dynamic>) fromMap);
+
   Future<void> set<T>(
     String path,
     T data,
     Map<String, dynamic> Function(T) toMap,
   );
-  Future<void> delete(String path);
+
   Future<void> update(String path, Map<String, dynamic> data);
-  Future<DocumentSnapshot<Map<String, dynamic>>?> getDocument(String path);
-  Stream<Map<String, dynamic>?> watchDocument(String path);
+
   Stream<List<T>> watchCollection<T>(
     String path,
     T Function(Map<String, dynamic>) fromMap, {
     Query<Map<String, dynamic>> Function(Query<Map<String, dynamic>>)?
     queryBuilder,
+  });
+
+  Stream<Map<String, dynamic>?> watchDocument(String path);
+
+  Future<DocumentSnapshot<Map<String, dynamic>>?> getDocument(String path);
+
+  Future<void> delete(String path);
+
+  Future<List<T>> getCollectionPaginated<T>(
+    String path,
+    T Function(Map<String, dynamic>) fromMap, {
+    Query<Map<String, dynamic>> Function(Query<Map<String, dynamic>>)?
+    queryBuilder,
+    DocumentSnapshot<Map<String, dynamic>>? startAfterDocument,
   });
 
   Stream<T> watchCollectionSingle<T>(
@@ -26,13 +40,6 @@ abstract class RemoteDatabaseService {
     queryBuilder,
   });
 
-  Future<List<T>> getCollectionPaginated<T>(
-    String path,
-    T Function(Map<String, dynamic>) fromMap, {
-    Query<Map<String, dynamic>> Function(Query<Map<String, dynamic>>)?
-    queryBuilder,
-    DocumentSnapshot<Map<String, dynamic>>? startAfterDocument,
-  });
   Future<void> runTransaction(Future<void> Function(Transaction) action);
 }
 
@@ -94,6 +101,7 @@ class RemoteDatabaseServiceImpl implements RemoteDatabaseService {
     queryBuilder,
   }) {
     Query<Map<String, dynamic>> query = _firestore.collection(path);
+
     if (queryBuilder != null) {
       query = queryBuilder(query);
     }

@@ -1,6 +1,5 @@
-import 'package:chat_app/features/auth/data/models/user_model.dart';
-
 import '../../../../core/services/cache_service.dart';
+import '../models/user_model.dart';
 
 abstract class AuthLocalDataSource {
   Future<void> cacheUser(User user);
@@ -8,7 +7,7 @@ abstract class AuthLocalDataSource {
   Future<void> removeCachedUser();
 }
 
-const String USER_CACHE_KEY = 'USER_CACHE_KEY';
+const String userCacheKey = 'userCacheKey';
 
 class AuthLocalDataSourceImpl implements AuthLocalDataSource {
   final CacheService _cacheService;
@@ -16,12 +15,12 @@ class AuthLocalDataSourceImpl implements AuthLocalDataSource {
   AuthLocalDataSourceImpl(this._cacheService);
   @override
   Future<void> cacheUser(User user) {
-    return _cacheService.setString(USER_CACHE_KEY, user.toJson());
+    return _cacheService.setString(userCacheKey, user.toJson());
   }
 
   @override
   Future<User?> getCachedUser() async {
-    final userJson = await _cacheService.getString(USER_CACHE_KEY);
+    final userJson = await _cacheService.getString(userCacheKey);
 
     if (userJson == null) {
       return null;
@@ -32,6 +31,6 @@ class AuthLocalDataSourceImpl implements AuthLocalDataSource {
 
   @override
   Future<void> removeCachedUser() {
-    return _cacheService.remove(USER_CACHE_KEY);
+    return _cacheService.remove(userCacheKey);
   }
 }

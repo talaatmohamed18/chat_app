@@ -1,12 +1,12 @@
 part of 'auth_cubit.dart';
 
-enum AuthStatus { initial, loading, loggedIn, loggedOut, error }
+enum AuthStatus { initial, loading, authenticated, unauthenticated, error }
 
 extension AuthStatusX on AuthState {
   bool get isInitial => status == AuthStatus.initial;
   bool get isLoading => status == AuthStatus.loading;
-  bool get isLoggedIn => status == AuthStatus.loggedIn;
-  bool get isLoggedOut => status == AuthStatus.loggedOut;
+  bool get isAuthenticated => status == AuthStatus.authenticated;
+  bool get isUnAuthenticated => status == AuthStatus.unauthenticated;
   bool get isError => status == AuthStatus.error;
 }
 

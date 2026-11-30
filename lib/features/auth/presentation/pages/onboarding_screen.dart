@@ -1,3 +1,7 @@
+// ignore_for_file: deprecated_member_use
+
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
@@ -90,7 +94,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   children: [
                     GestureDetector(
                       onTap: () {
-                        print("Facebook");
+                        log("Facebook");
                       },
                       child: Container(
                         width: 54,
@@ -106,7 +110,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     ),
                     GestureDetector(
                       onTap: () {
-                        print("Google");
+                        log("Google");
                       },
                       child: Container(
                         width: 54,
@@ -122,7 +126,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     ),
                     GestureDetector(
                       onTap: () {
-                        print("Apple");
+                        log("Apple");
                       },
                       child: Container(
                         width: 54,
